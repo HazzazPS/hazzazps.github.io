@@ -11,7 +11,7 @@
   }
   retry.onclick = function () { location.reload(); };
   function routeFor(fw) {
-    if (fw === 14.04) return { page: "1404/index.html", session: "hazzaz-1404-run" };
+    if (fw === 14.05) return { external: "https://x-f1reball-x.github.io/ps4-jb/", session: "hazzaz-1405-external" };\n    if (fw === 14.04) return { page: "1404/index.html", session: "hazzaz-1404-run" };
     if (fw === 14.02) return { page: "webkitty/index.html", session: "hazzaz-1402-run" };
     if (fw === 14.00) return { page: "afterglow/index.html", session: "hazzaz-1400-run" };
     if (fw >= 7.00 && fw <= 8.52) return { group: "700", cache: "cache700.html", src: "700/alert.js", module: true };
@@ -24,9 +24,16 @@
   }
   var match = navigator.userAgent.match(/PlayStation 4[ \/]([\d.]+)/i);
   var firmware = match ? match[1] : "UNKNOWN", route = match ? routeFor(parseFloat(firmware)) : null;
-  details.textContent = "FIRMWARE " + firmware + (route ? " • SUPPORTED" : " • UNSUPPORTED");
+  details.textContent = "FIRMWARE " + firmware + (route ? (route.external ? " • EXTERNAL 14.05 HOST" : " • SUPPORTED") : " • UNSUPPORTED");
   if (!match) { message("افتح هذا الرابط من متصفح جهاز PS4", "warn"); label.textContent = "التشغيل التلقائي على PS4"; cache.textContent = "سيتم اكتشاف إصدار جهازك تلقائيًا."; return; }
   if (!route) { message("الإصدار " + firmware + " غير مدعوم في هذه الحزمة", "bad"); label.textContent = "إصدار غير مدعوم"; cache.textContent = "الإصدارات المدعومة موضحة أعلاه."; return; }
+  if (route.external) {
+    message("تم اكتشاف الإصدار " + firmware + " — فتح مسار 14.05 الخارجي", "warn");
+    label.textContent = "فتح Host 14.05";
+    cache.textContent = "سيُفتح X-F1REBALL مع GoldHEN v2.4b19.3. هذا مسار خارجي موثوق وليس محرك Hazzaz داخليًا.";
+    setTimeout(function () { location.replace(route.external); }, 800);
+    return;
+  }
   message("تم اكتشاف الإصدار " + firmware + " — جارٍ التجهيز", "ok");
   label.textContent = "تشغيل GoldHEN تلقائيًا";
   if (route.page) {
