@@ -1,0 +1,15 @@
+﻿CACHE MANIFEST
+# Hazzaz Store PS4 14.05 internal v1 / 2026-12-30
+
+CACHE:
+index.html
+f.ttf
+goldhen.bin
+rpc_worker.js
+../hazzaz-logo-red.jpg
+
+NETWORK:
+*
+
+FALLBACK:
+index.html index.html

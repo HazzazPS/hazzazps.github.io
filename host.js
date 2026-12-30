@@ -11,7 +11,7 @@
   }
   retry.onclick = function () { location.reload(); };
   function routeFor(fw) {
-    if (fw === 14.05) return { external: "https://x-f1reball-x.github.io/ps4-jb/", session: "hazzaz-1405-external" };\n    if (fw === 14.04) return { page: "1404/index.html", session: "hazzaz-1404-run" };
+    if (fw === 14.05) return { page: "1405/index.html", session: "hazzaz-1405-run" };\n    if (fw === 14.04) return { page: "1404/index.html", session: "hazzaz-1404-run" };
     if (fw === 14.02) return { page: "webkitty/index.html", session: "hazzaz-1402-run" };
     if (fw === 14.00) return { page: "afterglow/index.html", session: "hazzaz-1400-run" };
     if (fw >= 7.00 && fw <= 8.52) return { group: "700", cache: "cache700.html", src: "700/alert.js", module: true };
@@ -41,6 +41,9 @@
     if (firmware === "14.04") {
       label.textContent = "اختيار الجهاز وتشغيل GoldHEN";
       cache.textContent = "ستفتح أداة 14.04 المحمية؛ اختر موديل جهازك ثم اضغط START LOADER وبعدها JB مرة واحدة.";
+    } else if (firmware === "14.05") {
+      label.textContent = "تشغيل Hazzaz 14.05 الداخلي";
+      cache.textContent = "ستفتح صفحة Hazzaz 14.05 الداخلية؛ اضغط START مرة واحدة بعد اكتمال الكاش.";
     } else {
       cache.textContent = "سيتم حفظ ملفات إصدارك ثم بدء التشغيل تلقائيًا.";
     }

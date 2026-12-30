@@ -1,6 +1,6 @@
 CACHE MANIFEST
-# Hazzaz Store guarded host v12 / 2026-12-30
-# Includes 14.05 external route, refreshed links, and Hazzaz brand design
+# Hazzaz Store guarded host v13 / 2026-12-30
+# Includes internal 14.05 host files, refreshed links, and Hazzaz brand design
 
 CACHE:
 ./
@@ -10,6 +10,11 @@ cache-flow.js
 index.html
 hazzaz-logo-red.jpg
 hazzaz-store-banner.jpg
+1405/index.html
+1405/cache.appcache
+1405/f.ttf
+1405/goldhen.bin
+1405/rpc_worker.js
 
 NETWORK:
 *
