@@ -11,7 +11,8 @@
   }
   retry.onclick = function () { location.reload(); };
   function routeFor(fw) {
-    if (fw === 14.05) return { page: "1405/index.html", session: "hazzaz-1405-run" };\n    if (fw === 14.04) return { page: "1404/index.html", session: "hazzaz-1404-run" };
+    if (fw === 14.05) return { page: "1405/index.html", session: "hazzaz-1405-run" };
+    if (fw === 14.04) return { page: "1404/index.html", session: "hazzaz-1404-run" };
     if (fw === 14.02) return { page: "webkitty/index.html", session: "hazzaz-1402-run" };
     if (fw === 14.00) return { page: "afterglow/index.html", session: "hazzaz-1400-run" };
     if (fw >= 7.00 && fw <= 8.52) return { group: "700", cache: "cache700.html", src: "700/alert.js", module: true };
